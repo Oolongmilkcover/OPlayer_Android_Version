@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 8.0+ 的自适应图标（桌面实际显示的就是它）。
+
+  background : 纯白位图（mipmap-*/ic_launcher_bg.png），和 oplayer_logo.png 的白底一致。
+               这里用位图而不是 @color 或 <shape>：实测 Pixel Launcher（Android 16）
+               会把"颜色型背景"当作主题色处理，在图标外圈套一层壁纸取色的浅蓝圆环；
+               换成位图后就是一张普通图片，不再被改写。
+  foreground : 由 tools/gen_launcher_icons.py 从 logo 里的 "OP" 字形生成
+               （透明底黑字，占画布 60%，留出被各家 launcher 裁切的安全区）
+
+  注意：这里**故意不提供 <monochrome>**。一旦提供，Android 13+ 在开启
+  "主题图标"时会用系统取色重新上色，和 App 内的黑白 logo 不一致。
+  要支持主题图标时，把下面注释那行放开即可（PNG 已经生成好）。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_bg" />
+    <foreground android:drawable="@mipmap/ic_launcher_logo" />
+    <!-- <monochrome android:drawable="@mipmap/ic_launcher_monochrome" /> -->
+</adaptive-icon>

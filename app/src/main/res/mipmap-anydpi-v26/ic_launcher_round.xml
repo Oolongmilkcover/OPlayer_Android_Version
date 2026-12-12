@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  圆形版自适应图标（部分 launcher / 桌面设置里选"圆形图标"时生效）。
+  内容和 ic_launcher.xml 完全一致：遮罩形状由系统决定，
+  我们只提供同一套背景层 + 前景层。
+  同样不提供 <monochrome>，避免被系统主题染色（原因见 ic_launcher.xml）。
+-->
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@mipmap/ic_launcher_bg" />
+    <foreground android:drawable="@mipmap/ic_launcher_logo" />
+</adaptive-icon>

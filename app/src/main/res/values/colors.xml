@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 播放器配色，与鸿蒙壳 Index.ets 中的常量一一对应 -->
+    <color name="bg_player">#FF000000</color>
+    <color name="bar_bg">#E61A1A1A</color>
+    <color name="text_primary">#FFF0F0F0</color>
+    <color name="text_sub">#FF8F8F8F</color>
+    <color name="accent">#FFFF7043</color>
+
+    <color name="progress_track">#FF3A3A3A</color>
+    <color name="speed_text">#FFCFCFCF</color>
+    <color name="hold_badge_bg">#88000000</color>
+
+    <color name="pill_bg">#FFF2F2F2</color>
+    <color name="pill_text">#FF1A1A1A</color>
+
+    <color name="panel_bg">#F21C1C1C</color>
+    <color name="panel_item_selected">#33FF7043</color>
+    <color name="playlist_item_text">#FFE0E0E0</color>
+    <color name="playlist_item_index">#FF7A7A7A</color>
+
+    <color name="dialog_bg">#FF2A2A2A</color>
+    <color name="dialog_message">#FFCCCCCC</color>
+    <color name="input_bg">#FF1A1A1A</color>
+    <color name="input_hint">#FF707070</color>
+    <color name="button_cancel_bg">#FF3A3A3A</color>
+</resources>

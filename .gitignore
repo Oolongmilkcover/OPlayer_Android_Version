@@ -1,0 +1,20 @@
+# ---- Android / Gradle ----
+*.iml
+.gradle/
+build/
+/captures/
+local.properties
+.externalNativeBuild
+.cxx/
+.kotlin/
+
+# ---- IDE ----
+.idea/
+!.idea/runConfigurations/
+.DS_Store
+
+# ---- 产物与临时文件 ----
+*.apk
+*.aab
+*.hprof
+*.log

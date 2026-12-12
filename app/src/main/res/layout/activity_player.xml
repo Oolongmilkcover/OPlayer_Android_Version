@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_player">
+
+    <!-- 视频表面：渲染管线由 Native 层接管 -->
+    <SurfaceView
+        android:id="@+id/videoSurface"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 没有画面时的黑底占位（logo + 状态文案） -->
+    <LinearLayout
+        android:id="@+id/placeholderLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_player"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:layout_width="92dp"
+            android:layout_height="92dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/oplayer_logo"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.OPlayer.Logo" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="@string/player_name"
+            android:textColor="@color/text_primary"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/placeholderStatus"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/placeholder_idle"
+            android:textColor="@color/text_sub"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- 手势层：单击显隐控制栏、双击播放/暂停、长按 2 倍速 -->
+    <View
+        android:id="@+id/gestureLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- 长按倍速提示 -->
+    <TextView
+        android:id="@+id/holdSpeedBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="46dp"
+        android:background="@drawable/bg_hold_badge"
+        android:paddingStart="12dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="5dp"
+        android:text="@string/hold_speed"
+        android:textColor="@android:color/white"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <!-- 顶栏 + 底栏：整体不消费触摸，空白处的手势继续落到手势层 -->
+    <LinearLayout
+        android:id="@+id/chromeLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/topBar"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@color/bar_bg"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="14dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:scaleType="fitCenter"
+                android:src="@drawable/oplayer_logo"
+                app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.OPlayer.Circle" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="@string/player_name"
+                android:textColor="@color/text_primary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/not_playing"
+                android:textColor="@color/text_sub"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/openButton"
+                android:layout_width="wrap_content"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_pill_light"
+                android:clickable="true"
+                android:contentDescription="@string/cd_open"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="14dp">
+
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/open_file_btn" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:text="@string/open"
+                    android:textColor="@color/pill_text"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <LinearLayout
+            android:id="@+id/controlBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/bar_bg"
+            android:orientation="vertical"
+            android:paddingTop="2dp"
+            android:paddingBottom="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="30dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:id="@+id/positionText"
+                    android:layout_width="56dp"
+                    android:layout_height="wrap_content"
+                    android:text="@string/time_zero"
+                    android:textColor="@color/text_sub"
+                    android:textSize="11sp" />
+
+                <SeekBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="0dp"
+                    android:layout_height="24dp"
+                    android:layout_weight="1"
+                    android:max="1"
+                    android:progressBackgroundTint="@color/progress_track"
+                    android:progressTint="@color/accent"
+                    android:splitTrack="false"
+                    android:thumbTint="@android:color/white" />
+
+                <TextView
+                    android:id="@+id/durationText"
+                    android:layout_width="56dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="end"
+                    android:text="@string/time_zero"
+                    android:textColor="@color/text_sub"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp">
+
+                <!-- 左侧六键：播放/暂停、停止、上一集、下一集、减速、加速 -->
+                <ImageButton
+                    android:id="@+id/playPauseButton"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_play_pause"
+                    android:padding="6dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/start_btn"
+                    app:tint="@android:color/white" />
+
+                <ImageButton
+                    android:id="@+id/stopButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_stop"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/stop_btn" />
+
+                <ImageButton
+                    android:id="@+id/prevButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_prev"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/prev_btn" />
+
+                <ImageButton
+                    android:id="@+id/nextButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_next"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/next_btn" />
+
+                <ImageButton
+                    android:id="@+id/slowButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_slow"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/slowdown_btn" />
+
+                <ImageButton
+                    android:id="@+id/fastButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_fast"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/speedup_btn" />
+
+                <TextView
+                    android:id="@+id/speedText"
+                    android:layout_width="42dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textColor="@color/speed_text"
+                    android:textSize="10sp" />
+
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- 右侧三键：滤镜、播放列表、全屏 -->
+                <ImageButton
+                    android:id="@+id/filterButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_filter"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/setting_btn" />
+
+                <ImageButton
+                    android:id="@+id/playlistButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_playlist"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/showlist_btn" />
+
+                <ImageButton
+                    android:id="@+id/fullscreenButton"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_fullscreen"
+                    android:padding="5dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/full_btn" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 播放列表抽屉：右侧面板，空白区域不挡手势 -->
+    <FrameLayout
+        android:id="@+id/playlistOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/playlistPanel"
+            android:layout_width="300dp"
+            android:layout_height="match_parent"
+            android:layout_gravity="end"
+            android:background="@color/panel_bg"
+            android:clickable="true"
+            android:focusable="true"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="16dp"
+                android:paddingEnd="8dp">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/playlist"
+                    android:textColor="@color/text_primary"
+                    android:textSize="16sp" />
+
+                <ImageButton
+                    android:id="@+id/playlistAddButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_add_file"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/open_file_btn" />
+
+                <ImageButton
+                    android:id="@+id/playlistCloseButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/cd_close"
+                    android:padding="7dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/close_btn" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/playlistEmptyText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="80dp"
+                android:gravity="center"
+                android:text="@string/playlist_empty"
+                android:textColor="@color/text_sub"
+                android:textSize="13sp" />
+
+            <ListView
+                android:id="@+id/playlistList"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:divider="@null"
+                android:dividerHeight="0dp"
+                android:listSelector="@android:color/transparent"
+                android:scrollbars="none"
+                android:visibility="gone" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

@@ -1,0 +1,62 @@
+<resources>
+    <string name="app_name">OPlayer</string>
+    <string name="player_name">OPlayer</string>
+
+    <!-- 顶栏 -->
+    <string name="open">打开</string>
+    <string name="open_file">打开文件</string>
+    <string name="open_url">打开链接</string>
+    <string name="not_playing">暂未播放</string>
+    <string name="playing_prefix">正在播放:%1$s</string>
+
+    <!-- 占位层 -->
+    <string name="placeholder_idle">选择本地文件或网络链接开始播放</string>
+    <string name="placeholder_opening">正在打开…</string>
+    <string name="placeholder_audio">纯音频播放中</string>
+
+    <!-- 控制栏 -->
+    <string name="speed_value">倍速:%1$.1f</string>
+    <string name="hold_speed">2.0x 倍速</string>
+    <string name="time_zero">00:00:00</string>
+
+    <!-- 播放列表 -->
+    <string name="playlist">播放列表</string>
+    <string name="playlist_empty">列表为空\n点击右上角按钮添加文件</string>
+    <string name="menu_play">播放</string>
+    <string name="menu_delete">删除</string>
+
+    <!-- 滤镜 -->
+    <string name="filter_original">原色</string>
+    <string name="filter_gray">灰度</string>
+    <string name="filter_invert">反色</string>
+    <string name="filter_warm">暖色</string>
+    <string name="filter_cool">冷色</string>
+
+    <!-- 弹窗 -->
+    <string name="error_title">错误</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+    <string name="url_hint">rtmp:// http:// https://</string>
+
+    <!-- 错误提示 -->
+    <string name="error_pick_file">选择文件失败：%1$s</string>
+    <string name="error_read_file">无法读取文件：%1$s</string>
+    <string name="error_open">打开失败：%1$s</string>
+    <string name="error_url_scheme">不支持的链接格式，请使用 RTMP/HTTP/HTTPS。</string>
+    <string name="error_unknown">未知错误</string>
+    <string name="native_not_ready">原生层尚未接入：请先完成 CMake、JNI 桥接、视频渲染与音频输出。</string>
+
+    <!-- 无障碍描述 -->
+    <string name="cd_open">打开</string>
+    <string name="cd_play_pause">播放/暂停</string>
+    <string name="cd_stop">停止</string>
+    <string name="cd_prev">上一集</string>
+    <string name="cd_next">下一集</string>
+    <string name="cd_slow">减速</string>
+    <string name="cd_fast">加速</string>
+    <string name="cd_filter">滤镜</string>
+    <string name="cd_playlist">播放列表</string>
+    <string name="cd_fullscreen">全屏</string>
+    <string name="cd_add_file">添加文件</string>
+    <string name="cd_close">关闭</string>
+</resources>
